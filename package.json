@@ -1,0 +1,63 @@
+{
+  "name": "keepr",
+  "displayName": "Keepr",
+  "description": "Automatically keep agent edits in the VS Code editor with a configurable sensitivity policy.",
+  "version": "0.1.0",
+  "publisher": "keepr",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "agent",
+    "chat",
+    "auto-approve",
+    "keep-edits"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:keepr.setApprovalPolicy",
+    "onCommand:keepr.keepCurrentChatEdits"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "keepr.setApprovalPolicy",
+        "title": "Keepr: Set Auto-Keep Sensitivity"
+      },
+      {
+        "command": "keepr.keepCurrentChatEdits",
+        "title": "Keepr: Keep All Edits in Current Chat"
+      }
+    ],
+    "configuration": {
+      "title": "Keepr",
+      "properties": {
+        "keepr.autoApproveSensitivity": {
+          "type": "string",
+          "enum": [
+            "off",
+            "low",
+            "medium",
+            "high",
+            "all"
+          ],
+          "default": "off",
+          "scope": "window",
+          "markdownDescription": "Automatically keep detected VS Code chat editor changes up to this sensitivity. `all` includes every detected file edit. This does not approve terminal commands or other agent tool permissions."
+        },
+        "keepr.autoApproveDelay": {
+          "type": "integer",
+          "default": 1200,
+          "minimum": 250,
+          "maximum": 10000,
+          "scope": "window",
+          "markdownDescription": "Quiet period in milliseconds after a file changes before Keepr asks VS Code to keep that file's chat edit."
+        }
+      }
+    }
+  }
+}
