@@ -1,4 +1,4 @@
-name: Package and release Keepr
+name: Package and release Auto-Keep
 
 on:
   push:
@@ -31,11 +31,11 @@ jobs:
         run: npm install --global @vscode/vsce
 
       - name: Package extension
-        run: vsce package --out "Keepr-${GITHUB_REF_NAME}.vsix"
+        run: vsce package --out "Auto-Keep-${GITHUB_REF_NAME}.vsix"
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
           fail_on_unmatched_files: true
-          files: Keepr-*.vsix
+          files: Auto-Keep-*.vsix
