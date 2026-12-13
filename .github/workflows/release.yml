@@ -33,10 +33,6 @@ jobs:
       - name: Package extension
         run: vsce package --out "Keepr-${GITHUB_REF_NAME}.vsix"
 
-      - name: Publish to VS Code Marketplace
-        if: ${{ vars.PUBLISH_TO_MARKETPLACE == 'true' }}
-        run: vsce publish --oidc
-
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
