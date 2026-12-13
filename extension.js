@@ -66,7 +66,7 @@ async function keepFile(uri) {
     if (!commands.includes(ACCEPT_FILE_COMMAND)) {
       if (!warnedUnavailable) {
         warnedUnavailable = true;
-        const message = 'Keepr could not find VS Code\'s chat "Keep File" command. Automatic keeping is unavailable in this editor version.';
+        const message = 'Auto-Keep could not find VS Code\'s chat "Keep File" command. Automatic keeping is unavailable in this editor version.';
         output.appendLine(message);
         void vscode.window.showWarningMessage(message);
       }
@@ -78,12 +78,12 @@ async function keepFile(uri) {
   } catch (error) {
     const message = `Could not keep ${uri.fsPath}: ${error instanceof Error ? error.message : String(error)}`;
     output.appendLine(message);
-    void vscode.window.showWarningMessage('Keepr could not automatically keep an agent edit. See the Keepr output channel for details.');
+    void vscode.window.showWarningMessage('Auto-Keep could not automatically keep an agent edit. See the Auto-Keep output channel for details.');
   }
 }
 
 function scheduleKeep(document) {
-  const config = vscode.workspace.getConfiguration('keepr');
+  const config = vscode.workspace.getConfiguration('autoKeep');
   const policy = config.get('autoApproveSensitivity', 'off');
   if (!POLICIES.includes(policy) || policy === 'off') {
     return;
@@ -100,7 +100,7 @@ function scheduleKeep(document) {
   const delay = config.get('autoApproveDelay', 1200);
   const timer = setTimeout(() => {
     pendingTimers.delete(key);
-    const latestPolicy = vscode.workspace.getConfiguration('keepr').get('autoApproveSensitivity', 'off');
+    const latestPolicy = vscode.workspace.getConfiguration('autoKeep').get('autoApproveSensitivity', 'off');
     if (!POLICIES.includes(latestPolicy) || !policyAllows(latestPolicy, sensitivity)) {
       return;
     }
@@ -110,22 +110,22 @@ function scheduleKeep(document) {
 }
 
 function activate(context) {
-  output = vscode.window.createOutputChannel('Keepr');
+  output = vscode.window.createOutputChannel('Auto-Keep');
   context.subscriptions.push(output);
 
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 90);
-  status.command = 'keepr.setApprovalPolicy';
-  status.tooltip = 'Keepr: click to change automatic keep sensitivity';
+  status.command = 'autoKeep.setApprovalPolicy';
+  status.tooltip = 'Auto-Keep: click to change automatic keep sensitivity';
   context.subscriptions.push(status);
 
   const updateStatus = () => {
-    const policy = vscode.workspace.getConfiguration('keepr').get('autoApproveSensitivity', 'off');
-    status.text = `$(shield) Keepr: ${policy}`;
+    const policy = vscode.workspace.getConfiguration('autoKeep').get('autoApproveSensitivity', 'off');
+    status.text = `$(shield) Auto-Keep: ${policy}`;
     status.show();
   };
   updateStatus();
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration((event) => {
-    if (event.affectsConfiguration('keepr')) {
+    if (event.affectsConfiguration('autoKeep')) {
       updateStatus();
     }
   }));
@@ -137,7 +137,7 @@ function activate(context) {
     scheduleKeep(event.document);
   }));
 
-  context.subscriptions.push(vscode.commands.registerCommand('keepr.setApprovalPolicy', async () => {
+  context.subscriptions.push(vscode.commands.registerCommand('autoKeep.setApprovalPolicy', async () => {
     const selected = await vscode.window.showQuickPick(
       POLICIES.map((value) => ({
         label: value,
@@ -149,10 +149,10 @@ function activate(context) {
           all: 'Keep every detected file edit'
         }[value]
       })),
-      { placeHolder: 'Choose the highest sensitivity Keepr may automatically keep' }
+      { placeHolder: 'Choose the highest sensitivity Auto-Keep may automatically keep' }
     );
     if (selected) {
-      await vscode.workspace.getConfiguration('keepr').update(
+      await vscode.workspace.getConfiguration('autoKeep').update(
         'autoApproveSensitivity',
         selected.label,
         vscode.ConfigurationTarget.Global
@@ -160,7 +160,7 @@ function activate(context) {
     }
   }));
 
-  context.subscriptions.push(vscode.commands.registerCommand('keepr.keepCurrentChatEdits', async () => {
+  context.subscriptions.push(vscode.commands.registerCommand('autoKeep.keepCurrentChatEdits', async () => {
     try {
       const commands = await vscode.commands.getCommands(true);
       if (!commands.includes(ACCEPT_ALL_COMMAND)) {
@@ -170,7 +170,7 @@ function activate(context) {
       await vscode.commands.executeCommand(ACCEPT_ALL_COMMAND);
     } catch (error) {
       output.appendLine(`Could not keep all current chat edits: ${error instanceof Error ? error.message : String(error)}`);
-      void vscode.window.showWarningMessage('Keepr could not keep the current chat edits. See the Keepr output channel for details.');
+      void vscode.window.showWarningMessage('Auto-Keep could not keep the current chat edits. See the Auto-Keep output channel for details.');
     }
   }));
 }

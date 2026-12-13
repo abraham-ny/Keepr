@@ -1,6 +1,6 @@
 {
-  "name": "keepr",
-  "displayName": "Keepr Auto-Keep",
+  "name": "auto-keep",
+  "displayName": "Auto-Keep for Copilot",
   "description": "Automatically keep agent edits in the VS Code editor with a configurable sensitivity policy.",
   "version": "0.1.1",
   "publisher": "vitalsoft",
@@ -14,29 +14,30 @@
     "agent",
     "chat",
     "auto-approve",
-    "keep-edits"
+    "keep-edits",
+    "keepr"
   ],
   "main": "./extension.js",
   "activationEvents": [
     "onStartupFinished",
-    "onCommand:keepr.setApprovalPolicy",
-    "onCommand:keepr.keepCurrentChatEdits"
+    "onCommand:autoKeep.setApprovalPolicy",
+    "onCommand:autoKeep.keepCurrentChatEdits"
   ],
   "contributes": {
     "commands": [
       {
-        "command": "keepr.setApprovalPolicy",
-        "title": "Keepr: Set Auto-Keep Sensitivity"
+        "command": "autoKeep.setApprovalPolicy",
+        "title": "Auto-Keep: Set Sensitivity"
       },
       {
-        "command": "keepr.keepCurrentChatEdits",
-        "title": "Keepr: Keep All Edits in Current Chat"
+        "command": "autoKeep.keepCurrentChatEdits",
+        "title": "Auto-Keep: Keep All Edits in Current Chat"
       }
     ],
     "configuration": {
-      "title": "Keepr",
+      "title": "Auto-Keep",
       "properties": {
-        "keepr.autoApproveSensitivity": {
+        "autoKeep.autoApproveSensitivity": {
           "type": "string",
           "enum": [
             "off",
@@ -49,13 +50,13 @@
           "scope": "window",
           "markdownDescription": "Automatically keep detected VS Code chat editor changes up to this sensitivity. `all` includes every detected file edit. This does not approve terminal commands or other agent tool permissions."
         },
-        "keepr.autoApproveDelay": {
+        "autoKeep.autoApproveDelay": {
           "type": "integer",
           "default": 1200,
           "minimum": 250,
           "maximum": 10000,
           "scope": "window",
-          "markdownDescription": "Quiet period in milliseconds after a file changes before Keepr asks VS Code to keep that file's chat edit."
+          "markdownDescription": "Quiet period in milliseconds after a file changes before Auto-Keep asks VS Code to keep that file's chat edit."
         }
       }
     }
