@@ -1,9 +1,9 @@
 {
   "name": "keepr",
-  "displayName": "Keepr",
+  "displayName": "Keepr Auto-Keep",
   "description": "Automatically keep agent edits in the VS Code editor with a configurable sensitivity policy.",
   "version": "0.1.0",
-  "publisher": "keepr",
+  "publisher": "vitalsoft",
   "engines": {
     "vscode": "^1.90.0"
   },
