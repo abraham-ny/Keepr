@@ -2,7 +2,7 @@
   "name": "auto-keep",
   "displayName": "Auto-Keep for Copilot",
   "description": "Automatically keep agent edits in the VS Code editor with a configurable sensitivity policy.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "vitalsoft",
   "engines": {
     "vscode": "^1.90.0"
